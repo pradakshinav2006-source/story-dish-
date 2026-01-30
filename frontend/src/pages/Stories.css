@@ -1,0 +1,685 @@
+/* =========================
+   Card Hover Effects
+   ========================= */
+.story-card {
+  position: relative;
+  transition: transform 0.4s ease;
+}
+
+.story-card:hover p {
+  transform: translateY(-5px);
+  transition: transform 0.3s ease;
+}
+
+.story-card img {
+  transition: transform 0.5s ease;
+}
+
+.story-card:hover img {
+  transform: scale(1.1);
+}
+
+/* =========================
+   Emoji Pop Animation
+   ========================= */
+.emoji-pop {
+  display: inline-block;
+  animation: emojiPop 0.6s ease-in-out forwards;
+}
+
+@keyframes emojiPop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* =========================
+   Title Float & Glow Animation
+   ========================= */
+.title-animate {
+  display: inline-block;
+  position: relative;
+  animation: titleFloat 0.8s ease forwards;
+}
+
+@keyframes titleFloat {
+  0% {
+    transform: translateY(20px);
+    text-shadow: 0 0 0px rgba(255, 255, 255, 0);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(-5px);
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0px);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    opacity: 1;
+  }
+}
+
+/* =========================
+   Category Filter Pills
+   ========================= */
+button {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+button:focus {
+  outline: none;
+}
+
+/* =========================
+   Author / Chef Section
+   ========================= */
+.story-card .author-section {
+  display: flex;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.story-card .author-section img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+}
+
+.story-card .author-section span {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* =========================
+   Reactions / Emoji Likes
+   ========================= */
+.story-card .reactions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.story-card .reactions span {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.story-card .reactions span:hover {
+  transform: scale(1.25);
+}
+
+/* =========================
+   Dark Mode Support
+   ========================= */
+.dark .story-card .author-section span,
+.dark .story-card .reactions span {
+  color: #e5e7eb;
+}
+
+/* =========================
+   Responsive Grid Fixes
+   ========================= */
+@media (max-width: 768px) {
+  .story-card {
+    height: auto;
+  }
+  .story-card img {
+    height: 16rem;
+  }
+}
+
+/* Hover zoom/fade effect on story card image */
+.story-card .story-image {
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.story-card:hover .story-image {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* =========================
+   Chef Card Effects
+   ========================= */
+.chef-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.chef-card img {
+  transition: transform 0.5s ease, box-shadow 0.4s ease;
+}
+
+.chef-card:hover img {
+  transform: scale(1.1) rotate(1deg);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.chef-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.3), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.chef-card:hover::before {
+  opacity: 1;
+}
+
+.chef-card .p-6 {
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.chef-card:hover .p-6 {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.chef-card:hover .chef-icons {
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.chef-icons span {
+  font-size: 1.25rem;
+  transform: translateY(0);
+  transition: transform 0.3s ease;
+}
+
+.chef-card:hover .chef-icons span {
+  transform: translateY(-5px);
+}
+/* CINEMATIC */
+.cinematic-section {
+  padding: 140px 0;
+}
+.cinematic-wrapper {
+  display: flex;
+  gap: 80px;
+}
+.cinematic-image {
+  position: sticky;
+  top: 120px;
+  height: 420px;
+  flex: 1;
+}
+.cinematic-image img {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.3);
+}
+.cinematic-content {
+  flex: 1;
+}
+.cinematic-content h3 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+.cinematic-content p {
+  color: #555;
+  margin-bottom: 120px;
+}
+
+.story-block {
+  margin-bottom: 140px;
+  padding-left: 10px;
+}
+
+.story-block h3 {
+  font-size: 1.9rem;
+  margin-bottom: 10px;
+}
+
+.story-block p {
+  font-size: 1.05rem;
+  color: #555;
+  max-width: 420px;
+}
+
+
+/* =========================
+   Story Door CTA
+   ========================= */
+.story-door-section {
+  margin: 160px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.story-door-wrapper {
+  width: 100%;
+  max-width: 900px;
+  padding: 40px;
+}
+
+.door-frame {
+  position: relative;
+  background: #111;
+  border-radius: 20px;
+  padding: 80px 40px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+}
+
+.door-light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 190, 120, 0.45), transparent 70%);
+  animation: glowPulse 4s ease-in-out infinite;
+  opacity: 0.8;
+  transition: opacity 0.4s ease;
+}
+
+@keyframes glowPulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+.door-frame:hover .door-light {
+  opacity: 1;
+}
+
+.door-content {
+  position: relative;
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+}
+
+.door-content h2 {
+  font-size: 2.6rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+  text-shadow: 0 6px 20px rgba(255, 180, 100, 0.25);
+}
+
+.door-content h2 span {
+  color: #ffb347;
+}
+
+.door-content p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  max-width: 520px;
+  margin: 0 auto 40px;
+  color: #eaeaea;
+}
+
+.door-btn {
+  background: linear-gradient(135deg, #ff9800, #ff5722);
+  border: none;
+  padding: 14px 38px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #111;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.door-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 30px rgba(255, 140, 0, 0.4);
+}
+
+@keyframes floatDoor {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+.door-frame {
+  animation: floatDoor 6s ease-in-out infinite;
+}
+
+.story-door-section.page-transition {
+  animation: fadeOut 0.6s ease forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+.cinematic-block {
+  margin-bottom: 140px;
+  opacity: 0.6;
+  transition: opacity 0.4s ease;
+}
+
+.cinematic-block h3 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.cinematic-block p {
+  color: #555;
+  max-width: 420px;
+}
+
+/* Optional: active feel */
+.cinematic-block:has(+ *) {
+  opacity: 1;
+}
+
+/* Active cinematic block */
+.cinematic-block {
+  margin-bottom: 140px;
+  opacity: 0.5;
+  transition: opacity 0.4s ease;
+}
+
+.cinematic-block.active {
+  opacity: 1;
+}
+
+/* Heading highlight */
+.cinematic-block h3 {
+  transition: color 0.4s ease;
+}
+
+.cinematic-block.active h3 {
+  color: #f59e0b; /* yellow */
+}
+
+/* Extra cinematic line */
+.extra-line {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: #888;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 0.4s ease;
+}
+
+.cinematic-block.active .extra-line {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE FIX
+   ========================= */
+@media (max-width: 768px) {
+
+  /* GENERAL PADDING */
+  .max-w-7xl {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  /* INTRO SECTION */
+  .grid.md\:grid-cols-2 {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  h1 {
+    font-size: 2.4rem !important;
+    text-align: center;
+  }
+
+  .text-lg {
+    text-align: center;
+  }
+
+  /* CATEGORY FILTER */
+  .story-filter {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  /* STORY CARDS */
+  .story-card {
+    transform: none !important;
+  }
+
+  .story-card img {
+    height: 220px;
+  }
+
+  /* MODAL */
+  .fixed .relative {
+    width: 95% !important;
+    max-width: none !important;
+  }
+
+  /* CHEF SECTION */
+  .chef-card img {
+    height: 220px;
+  }
+
+  /* =========================
+     CINEMATIC SECTION MOBILE
+     ========================= */
+
+  .cinematic-wrapper {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .cinematic-image {
+    position: relative;
+    top: 0;
+    height: 260px;
+  }
+
+  .cinematic-content {
+    padding-top: 20px;
+  }
+
+  .cinematic-block {
+    margin-bottom: 60px;
+  }
+
+  .cinematic-block h3 {
+    font-size: 1.4rem;
+  }
+
+  .cinematic-block p {
+    font-size: 0.95rem;
+  }
+
+  /* =========================
+     STORY DOOR MOBILE
+     ========================= */
+
+  .story-door-wrapper {
+    padding: 20px;
+  }
+
+  .door-frame {
+    padding: 50px 20px;
+  }
+
+  .door-content h2 {
+    font-size: 2rem;
+  }
+
+  .door-content p {
+    font-size: 0.95rem;
+  }
+
+  .door-btn {
+    width: 100%;
+    padding: 14px;
+  }
+
+  /* FOOTER SAFE */
+  footer {
+    padding-bottom: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .stories-page,
+  .story-container {
+    padding: 16px;
+    margin: 0 auto;
+  }
+
+  .story-header,
+  .story-text {
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .stories-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .story-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .story-card {
+    cursor: pointer;
+  }
+
+  .story-card:active {
+    transform: scale(0.98);
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 70px;
+  }
+}
+/* =========================
+   MOBILE RESPONSIVE FIX
+   ========================= */
+@media (max-width: 768px) {
+
+  .stories-page {
+    overflow-x: hidden;
+  }
+
+  /* Intro section */
+  .stories-page .grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .stories-page h1 {
+    font-size: 2.2rem;
+    text-align: center;
+  }
+
+  .stories-page p {
+    text-align: center;
+  }
+
+  /* Story cards */
+  .stories-page .story-card {
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* Modal fix (card opening issue) */
+  .stories-page .fixed {
+    align-items: flex-start !important;
+    padding-top: 80px;
+  }
+
+  /* Cinematic section */
+  .cinematic-wrapper {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .cinematic-image {
+    position: relative;
+    top: auto;
+    height: 260px;
+  }
+
+  .cinematic-content {
+    padding: 0 10px;
+  }
+
+  .cinematic-block {
+    margin-bottom: 60px;
+    text-align: center;
+  }
+
+  .cinematic-block p {
+    margin: 0 auto;
+  }
+
+  /* Story Door CTA */
+  .door-frame {
+    padding: 50px 20px;
+  }
+
+  .door-content h2 {
+    font-size: 2rem;
+  }
+}
+
+/* Chef container */
+.chef-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Chef image */
+.chef-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Chef name */
+.chef-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* 📱 Mobile-only fix */
+@media (max-width: 768px) {
+  .chef-avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .chef-name {
+    font-size: 15px;
+  }
+}
